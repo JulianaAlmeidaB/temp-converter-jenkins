@@ -1,0 +1,12 @@
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-25
+    container_name: jenkins-build
+    working_dir: /app
+    volumes:
+      - .:/app
+      - m2-cache:/root/.m2
+    command: mvn -B clean test-compile
+
+volumes:
+  m2-cache:

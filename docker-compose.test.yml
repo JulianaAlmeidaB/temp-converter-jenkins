@@ -1,0 +1,12 @@
+services:
+  test:
+    image: maven:3.9-eclipse-temurin-25
+    container_name: jenkins-test
+    working_dir: /app
+    volumes:
+      - .:/app
+      - m2-cache:/root/.m2
+    command: mvn -B surefire:test
+
+volumes:
+  m2-cache:
